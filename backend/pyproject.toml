@@ -1,0 +1,30 @@
+[project]
+name = "datapilot-backend"
+version = "0.1.0"
+description = "Automated Domain Analyst Agent for Commerce and Ad-tech."
+authors = [{ name = "DataPilot Team" }]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "supabase",
+    "pydantic-settings",
+    "httpx",
+    "python-jose[cryptography]",
+    "cryptography>=41.0.0",
+    "pandas>=2.1.0",
+    "google-analytics-data>=0.18.0",
+    "python-pptx",
+    "celery",
+    "redis",
+    "resend",
+    "svix",
+    "langgraph",
+    "python-dotenv",
+]
+
+[tool.uv]
+managed = true
+dev-dependencies = [
+    "pytest",
+    "pytest-asyncio",
+]

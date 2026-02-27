@@ -1,0 +1,23 @@
+# --- Core Framework & Server ---
+fastapi
+uvicorn[standard]
+pydantic-settings
+python-dotenv
+
+# --- Data & AI Engine ---
+langgraph
+langchain-core
+langchain-anthropic
+anthropic
+pandas
+httpx
+
+# --- Integrations ---
+google-analytics-data
+supabase
+
+# --- Reporting & Background ---
+python-pptx
+celery
+redis
+resend
