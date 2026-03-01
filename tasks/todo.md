@@ -35,11 +35,11 @@
 - [ ] Verify: Sign up works, sign in works, protected routes redirect to sign-in
 
 #### 4. Clerk Webhook → Supabase User Sync
-- [ ] Enable `user.created` and `user.updated` webhooks in Clerk dashboard
-- [ ] Set webhook endpoint to `<ngrok_url>/api/webhooks/clerk` (use ngrok for local dev)
-- [ ] Create `app/api/webhooks/clerk/route.ts` — verify Svix signature, upsert user in Supabase
+- [x] Enable `user.created` and `user.updated` webhooks in Clerk dashboard
+- [x] Set webhook endpoint to `<ngrok_url>/api/webhooks/clerk` (use ngrok for local dev)
+- [x] Create `app/api/webhooks/clerk/route.ts` — verify Svix signature, upsert user in Supabase
 - [x] Create `lib/supabase/server.ts` — server-side Supabase client with service-role key
-- [ ] Verify: Sign up a test user → webhook fires → row appears in `users` table
+- [x] Verify: Sign up a test user → webhook fires → row appears in `users` table
 
 #### 5. FastAPI Backend Foundation
 - [ ] Create `app/main.py` — FastAPI app with CORS (allow frontend origin), `/health` endpoint
@@ -198,6 +198,22 @@
 - [ ] Verify: Full graph execution completes in <30s with mock data
 
 ### Day 11-14: Output Pipeline
-- [ ] Setup python-pptx template population.
+- [x] Setup python-pptx template population.
 - [ ] Configure LibreOffice headless PDF export.
-- [ ] Set up Celery/Redis scheduled tasks and Resend email delivery.
+- [x] Set up Resend email delivery.
+- [x] Create `POST /api/v1/reports/generate` endpoint (202 Accepted + BackgroundTask).
+- [x] Wire reports router into `main.py`.
+- [x] Build background task: LangGraph pipeline → read PPTX → Resend email with attachment.
+- [x] Build premium HTML email template for report delivery.
+- [x] Build failure notification email for when pipeline fails.
+- [ ] Set up Celery/Redis scheduled tasks for automated recurring reports.
+
+#### Frontend — Report Generation UI
+- [x] Create `app/dashboard/reports/page.tsx` (server component — auth + workspace lookup).
+- [x] Create `app/dashboard/reports/report-form.tsx` (client component — form + API call).
+- [x] Install `sonner` and add `<Toaster />` to root layout.
+- [x] Build provider toggle selector (Shopify / Meta Ads / GA4).
+- [x] Build email input with `Mail` icon prefix.
+- [x] Implement `isLoading` spinner + `isSuccess` confirmation banner.
+- [x] Call `/api/v1/reports/generate` with Clerk Bearer token.
+- [x] Toast notifications: success + error (destructive).

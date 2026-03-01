@@ -5,7 +5,7 @@ import { useFormStatus } from "react-dom"
 
 import {
   createWorkspaceAction,
-  initialCreateWorkspaceState,
+  type CreateWorkspaceState,
 } from "@/app/actions/workspace"
 import { Button } from "@/components/ui/button"
 import {
@@ -17,6 +17,10 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+
+const initialCreateWorkspaceState: CreateWorkspaceState = {
+  error: null,
+}
 
 type OnboardingFormProps = {
   clerkUserId: string

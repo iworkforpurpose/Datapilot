@@ -12,9 +12,6 @@ export type CreateWorkspaceState = {
   error: string | null
 }
 
-export const initialCreateWorkspaceState: CreateWorkspaceState = {
-  error: null,
-}
 
 function slugifyBrandName(value: string) {
   return value

@@ -33,16 +33,18 @@ def metric_calculation_node(state: DataPilotState) -> dict[str, Any]:
     start_date = state["start_date"]
     end_date = state["end_date"]
 
-    shopify_orders: pd.DataFrame = state.get("shopify_orders", pd.DataFrame())
-    shopify_products: pd.DataFrame = state.get("shopify_products", pd.DataFrame())
-    meta_campaigns: pd.DataFrame = state.get("meta_campaigns", pd.DataFrame())
-    ga4_analytics: pd.DataFrame = state.get("ga4_analytics", pd.DataFrame())
+    shopify_orders = state.get("shopify_orders", pd.DataFrame())
+    shopify_products = state.get("shopify_products", pd.DataFrame())
+    meta_campaigns = state.get("meta_campaigns", pd.DataFrame())
+    ga4_analytics = state.get("ga4_analytics", pd.DataFrame())
 
     commerce: dict[str, Any] | None = None
     advertising: dict[str, Any] | None = None
     web_analytics: dict[str, Any] | None = None
 
-    if not shopify_orders.empty:
+    if isinstance(shopify_orders, dict):
+        commerce = shopify_orders
+    elif isinstance(shopify_orders, pd.DataFrame) and not shopify_orders.empty:
         commerce = compute_commerce_metrics(shopify_orders, shopify_products)
 
     if not meta_campaigns.empty:

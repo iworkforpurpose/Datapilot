@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routes import health, integrations
+from app.routes import health, integrations, reports
 
 app = FastAPI(
     title="DataPilot API",
@@ -20,6 +20,7 @@ app.add_middleware(
 
 app.include_router(health.router)
 app.include_router(integrations.router)
+app.include_router(reports.router)
 
 
 @app.get("/")

@@ -54,6 +54,7 @@ CREATE TABLE workspaces (
     id              UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     name            TEXT NOT NULL,
     slug            TEXT NOT NULL UNIQUE,                -- URL-friendly identifier
+    domain_mode     TEXT NOT NULL,                       -- e.g., 'commerce' or 'ad-tech'
     created_by      UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()

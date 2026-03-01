@@ -23,11 +23,11 @@ class Settings(BaseSettings):
     OAUTH_STATE_TTL_SECONDS: int = 600
     FRONTEND_URL: str = "http://localhost:3000"
 
-    # Anthropic / LLM
-    ANTHROPIC_API_KEY: str = ""
-    CLAUDE_MODEL: str = "claude-3-5-sonnet-latest"
-    CLAUDE_MAX_TOKENS: int = 1024
-    CLAUDE_TEMPERATURE: float = 0.3
+    # Google Gemini / LLM
+    GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MAX_TOKENS: int = 1024
+    GEMINI_TEMPERATURE: float = 0.3
 
     # Resend
     RESEND_API_KEY: str = ""

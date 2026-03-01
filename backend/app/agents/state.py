@@ -75,6 +75,7 @@ class DataPilotState(TypedDict):
 
     # ── Report Compilation output (consumed by PPTX builder) ─────────────────
     report_payload: NotRequired[dict[str, Any]]
+    report_file_path: NotRequired[str]
 
     # ── Error accumulator ────────────────────────────────────────────────────
     errors: NotRequired[list[dict[str, Any]]]

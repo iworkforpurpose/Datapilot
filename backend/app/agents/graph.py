@@ -139,10 +139,12 @@ async def run_report(
     end_date: date,
     connected_providers: list[str],
 ) -> dict[str, Any]:
-    """Execute the full DataPilot pipeline and return the report payload.
+    """Execute the full DataPilot pipeline and return the final graph state.
 
     This is the single entry-point called by FastAPI endpoints or Celery
-    tasks.
+    tasks.  Returns the full final state dict which includes:
+      - ``report_payload`` — the JSON report data
+      - ``report_file_path`` — path to the generated .pptx file on disk
     """
     initial_state: DataPilotState = {
         "workspace_id": workspace_id,
@@ -172,4 +174,5 @@ async def run_report(
         slide_count,
     )
 
-    return report
+    return final_state
+
